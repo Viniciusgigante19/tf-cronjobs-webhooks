@@ -15,11 +15,17 @@
 
 Rota criada em `routes/web.js` e controller em `app/Http/Controllers/PaymentWebhookController.js`.
 
-Ao receber o payload:
-```json
-{ "event": "payment.approved" }
+Teste com curl:
+```sh
+curl -X POST http://localhost:3000/webhook/payment \
+  -H "Content-Type: application/json" \
+  -d '{"event": "payment.approved"}'
 ```
 
+Ao receber o payload, a aplicação exibe no console:
+```
+Evento recebido: payment.approved
+```
 A aplicação exibe no console:
 ```
 Evento recebido: payment.approved
