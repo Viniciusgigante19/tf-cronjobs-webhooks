@@ -2,6 +2,63 @@
 
 ## 📑 Sumário
 
+- [Evidências](#evidencias)
+- [Instalação e Execução](#instalacao-e-execucao)
+- [Entry point Command](#entry-point-command)
+- [Acesse](#acesse)
+
+---
+
+## Evidências <a name="evidencias"></a>
+
+### Webhook — `POST /webhook/payment`
+
+Rota criada em `routes/web.js` e controller em `app/Http/Controllers/PaymentWebhookController.js`.
+
+Ao receber o payload:
+```json
+{ "event": "payment.approved" }
+```
+
+A aplicação exibe no console:
+```
+Evento recebido: payment.approved
+```
+
+### Command — `sync`
+
+Command criado em `app/Commands/SyncCommand.js`.
+
+Para executar:
+```sh
+node _command.js sync
+```
+
+Saída esperada:
+```
+sync executado
+```
+
+### Cron Job
+
+Regra configurada no Linux/WSL via `crontab -e`:
+```
+*/4 * 10-31 * 1-5 /usr/bin/node "/caminho/do/projeto/_command.js" sync
+```
+
+- A cada 4 minutos
+- Apenas de segunda a sexta
+- Do dia 10 até o final do mês
+
+---
+
+## Instalação e Execução <a name="instalacao-e-execucao"></a>
+...restante do readme original
+
+# Projeto Integração de Software <a name="unifaat-frontend-project"></a>
+
+## 📑 Sumário
+
 - [Instalação e Execução](#instalacao-e-execucao)
 - [Entry point Command](#entry-point-command)
 - [Acesse](#acesse)
